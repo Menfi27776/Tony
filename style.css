@@ -2940,3 +2940,162 @@ input:focus-visible,
         transform: translateY(0);
     }
 }
+
+
+/* ============================================================
+   ✅ v4.1 — TASK CODE MODAL (Professional Design)
+   تصميم احترافي لمودال إدخال الكود
+   ============================================================ */
+
+/* ---------- Header ---------- */
+.video-code-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+.video-code-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    color: var(--fire-2);
+    background: var(--grad-fire-soft);
+    border: 1px solid rgba(57,255,136,.32);
+    box-shadow:
+        0 0 0 1px rgba(57,255,136,.18) inset,
+        0 0 24px -8px rgba(0,255,102,.6);
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(57,255,136,.4));
+}
+.video-code-title { flex: 1; min-width: 0; }
+.video-code-title h2 {
+    font-family: var(--f-num);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 5px;
+    letter-spacing: -.005em;
+    color: var(--tx);
+}
+.video-code-reward {
+    display: inline-block;
+    font-family: var(--f-num);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    background: rgba(0,232,92,.14);
+    padding: 3px 10px;
+    border-radius: var(--r-pill);
+    text-shadow: 0 0 12px rgba(77,255,148,.5);
+    letter-spacing: .02em;
+}
+
+/* ---------- Instructions ---------- */
+.video-code-instructions {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--tx-2);
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,.035);
+    border-radius: var(--r-sm);
+    border-left: 3px solid rgba(57,255,136,.55);
+}
+
+/* ---------- Watch / Open Task button ---------- */
+.video-code-watch-btn {
+    margin-bottom: 18px;
+    min-height: 50px;
+    font-size: 13px;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+/* ---------- Code Input — the main fix ---------- */
+.video-code-input-group {
+    margin-bottom: 14px;
+}
+.video-code-input {
+    width: 100%;
+    padding: 20px 18px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(57,255,136,.35);
+    background: linear-gradient(180deg, rgba(0,255,102,.05), rgba(0,0,0,.35));
+    color: var(--tx);
+    font-family: var(--f-num);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .28em;
+    text-align: center;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow:
+        0 0 0 1px rgba(0,0,0,.4) inset,
+        0 6px 18px -6px rgba(0,0,0,.5);
+}
+.video-code-input::placeholder {
+    color: rgba(174,180,200,.4);
+    letter-spacing: .18em;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: none;
+}
+.video-code-input:focus {
+    border-color: var(--fire-2);
+    background: linear-gradient(180deg, rgba(0,255,102,.10), rgba(0,0,0,.35));
+    box-shadow:
+        0 0 0 4px rgba(57,255,136,.16),
+        0 0 24px -8px rgba(0,255,102,.7),
+        0 0 0 1px rgba(0,0,0,.4) inset;
+}
+.video-code-input:not(:placeholder-shown) {
+    letter-spacing: .22em;
+}
+
+/* ---------- Error message ---------- */
+.video-code-error {
+    margin: 4px 0 12px;
+    padding: 11px 14px;
+    border-radius: var(--r-sm);
+    background: rgba(255,71,87,.10);
+    border: 1px solid rgba(255,71,87,.4);
+    border-left: 3px solid var(--bad);
+    color: #FF8A95;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    animation: videoCodeErrorIn .3s ease;
+}
+@keyframes videoCodeErrorIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Submit button ---------- */
+.video-code-submit-btn {
+    margin-top: 4px;
+    min-height: 54px;
+    font-size: 13px;
+    letter-spacing: .08em;
+}
+
+/* ---------- Small screens (≤360px) ---------- */
+@media (max-width: 360px) {
+    .video-code-header { gap: 11px; margin-bottom: 14px; padding-bottom: 12px; }
+    .video-code-icon { width: 46px; height: 46px; font-size: 18px; }
+    .video-code-title h2 { font-size: 17px; }
+    .video-code-instructions { font-size: 11.5px; padding: 10px 12px; }
+    .video-code-input {
+        padding: 17px 14px;
+        font-size: 20px;
+        letter-spacing: .22em;
+    }
+}
