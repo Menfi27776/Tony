@@ -1263,7 +1263,7 @@ function openVideoCodeModal(task) {
         </p>
         <button type="button" id="watchVideoBtn" class="btn-secondary video-code-watch-btn">
             <i class="fas fa-play" aria-hidden="true"></i>
-            <span>Watch Video</span>
+            <span>Open Task</span>
         </button>
         <div class="video-code-input-group">
             <input
