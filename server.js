@@ -449,6 +449,16 @@ setInterval(() => {
     for (const [k, v] of rl) if (v.r < n) rl.delete(k);
 }, 60000);
 
+// ✅ v4.1: Code attempt tracker — 3 wrong attempts per user per task
+const codeAttempts = new Map(); // key: `${userId}:${taskId}` → { count, resetAt }
+const CODE_MAX_ATTEMPTS = 3;
+const CODE_RESET_MS = 30 * 60 * 1000; // ✅ 30 minutes (raised from 10)
+
+setInterval(() => {
+    const n = Date.now();
+    for (const [k, v] of codeAttempts) if (v.resetAt < n) codeAttempts.delete(k);
+}, 60000);
+
 async function authMw(req, res, next) {
     const hdr = req.headers.authorization || '';
     const tg = hdr.startsWith('tma ') ? verifyInitData(hdr.slice(4)) : null;
@@ -1603,6 +1613,8 @@ api.post('/tasks/verify', h(async (req, res) => {
 }));
 
 // ✅ v3.5: Video code task verification
+// ✅ v4.1: + 3 wrong attempts limit (per user, per task)
+// ✅ v4.2: reset window raised to 30 minutes + dynamic message
 api.post('/tasks/verify-code', h(async (req, res) => {
     const cfg = await getConfig();
     await dailyLoad();
@@ -1617,14 +1629,44 @@ api.post('/tasks/verify-code', h(async (req, res) => {
 
     if (!userCode) throw new AppErr('Please enter the code');
 
+    // ✅ v4.1: Enforce 3-attempt limit BEFORE doing any verification
+    const attKey = `${id}:${taskId}`;
+    const nowMs = Date.now();
+    const att = codeAttempts.get(attKey);
+    if (att && att.resetAt > nowMs && att.count >= CODE_MAX_ATTEMPTS) {
+        const waitSec = Math.ceil((att.resetAt - nowMs) / 1000);
+        throw new AppErr(
+            `Too many wrong attempts. Please wait ${Math.ceil(waitSec / 60)} minute(s) before trying again.`
+        );
+    }
+
     // Case-insensitive, whitespace-tolerant comparison
     const normalize = (s) => String(s || '').trim().toUpperCase().replace(/\s+/g, '');
     const expected = normalize(task.code);
     const provided = normalize(userCode);
 
     if (provided !== expected) {
-        throw new AppErr('Invalid code. Watch the video again and check the code.');
+        // ✅ v4.1: Record wrong attempt
+        const next = (!att || att.resetAt <= nowMs)
+            ? { count: 1, resetAt: nowMs + CODE_RESET_MS }
+            : { count: att.count + 1, resetAt: att.resetAt };
+        codeAttempts.set(attKey, next);
+
+        const remaining = CODE_MAX_ATTEMPTS - next.count;
+        if (remaining <= 0) {
+            // ✅ v4.2: Dynamic message using CODE_RESET_MS
+            const waitMin = Math.ceil(CODE_RESET_MS / 60000);
+            throw new AppErr(
+                `Too many wrong attempts. Please wait ${waitMin} minute(s) before trying again.`
+            );
+        }
+        throw new AppErr(
+            `Invalid code. ${remaining} attempt${remaining > 1 ? 's' : ''} remaining. Open the task again and check the code.`
+        );
     }
+
+    // ✅ Correct code — clear the attempt counter
+    codeAttempts.delete(attKey);
 
     const out = await db.runTransaction(async (tx) => {
         const ref = userRef(id);
