@@ -1259,7 +1259,7 @@ function openVideoCodeModal(task) {
             </div>
         </div>
         <p class="video-code-instructions">
-            Watch the video, collect the code shown inside it, then enter it below to claim your reward.
+            Open the task, find the code inside it, then enter it below to claim your reward.
         </p>
         <button type="button" id="watchVideoBtn" class="btn-secondary video-code-watch-btn">
             <i class="fas fa-play" aria-hidden="true"></i>
